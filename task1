@@ -1,0 +1,45 @@
+def rule_based_chatbot(user_input):
+    # Normalize the input to lowercase to make matching case-insensitive
+    user_input = user_input.lower().strip()
+    
+    # Predefined rules and responses using if-else statements
+    if "hello" in user_input or "hi" in user_input or "hey" in user_input:
+        return "Hello! I am your automated assistant. How can I help you today?"
+        
+    elif "how are you" in user_input or "how's it going" in user_input:
+        return "I'm doing great, thank hello  you for asking! I'm ready to assist you."
+        
+    elif "what is your name" in user_input or "who are you" in user_input:
+        return "I am a simple rule-based chatbot created to help you."
+        
+    elif "help" in user_input or "support" in user_input:
+        return "Sure! I can answer basic questions. Try asking about my name or how I work."
+        
+    elif "bye" in user_input or "exit" in user_input or "quit" in user_input:
+        return "Goodbye! Have a wonderful day ahead."
+        
+    # Default fallback response if no rules match
+    else:
+        return "I'm sorry, I didn't quite catch that. Could you please rephrase your question?"
+
+# Conversation Loop
+def start_chat():
+    print("Chatbot: Hello! Type 'bye' or 'exit' to end our conversation.")
+    print("-" * 50)
+    
+    while True:
+        user_message = input("You: ")
+        
+        # Get response from the chatbot function
+        bot_response = rule_based_chatbot(user_message)
+        
+        print(f"Chatbot: {bot_response}")
+        print("-" * 50)
+        
+        # Break the loop if the user wants to leave
+        if "bye" in user_message.lower() or "exit" in user_message.lower() or "quit" in user_message.lower():
+            break
+
+# Run the chatbot program
+if __name__ == "__main__":
+    start_chat()
